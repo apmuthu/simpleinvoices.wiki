@@ -1,0 +1,139 @@
+#summary Some information for those who would like to contribute
+#labels Phase-Implementation,Featured
+
+= Introduction =
+There are several thing a contributor should take care. Since security is becoming more and more an issue we need to stick to some rules in order to make SI saver.
+
+Table of Contents
+<wiki:toc max_depth="2" />
+
+----
+
+= Security =
+With the following commands the output can be sanitized/escaped.
+
+== Within Templates ==
+
+|| |htmlsafe || escape html||
+|| |urlesafe || sanitises a whole url to be put into src or href. Will not allow javascript: urls.||
+|| |urlencode || escapes something to be put into a query string||
+|| |outhtml  || sanitises raw html for output.||
+
+== Outside of Templates ==
+
+|| htmlsafe() || escape html||
+|| urlesafe() || sanitises a whole url to be put into src or href. Will not allow javascript: urls.||
+|| urlencode() || escapes something to be put into a query string||
+|| outhtml()  || sanitises raw html for output.||
+
+----
+
+=Developer FAQs=
+
+
+==How to display PHP errors on screen==
+
+Edit config/config.ini and set
+
+{{{
+debug.error_reporting 				= E_ALL
+phpSettings.display_startup_errors 	        = 1
+phpSettings.display_errors 			= 1
+}}}
+
+
+In general you should always show all error messages while you develop. This helps us to get a better and more stable code.
+
+----
+
+==How to write a SQL Patch==
+
+To add a sql patch in Simple Invoices follow the steps below:
+
+  * Write the sql for this patch in a way that wont mess with anyone data
+    * that includes not changing the encoding of rows etc.. 
+  * Once you've got the sql for the patch written open up the file include/sql_patches.php and copy the format of the other sql patches to create
+    * $sql_patch_name_ is the name of the patch
+      * ie. $sql_patch_name_8 = "Edit default invoice template field lenght to 50"; 
+      * $sql_patch_8 is the actual sql for the patch
+      * ie. $sql_patch_8 = "ALTER TABLE si_defaults CHANGE def_inv_template def_inv_template VARCHAR( 50 ) DEFAULT NULL"; 
+      * $sql_patch_update_ is the sql to insert a row into the sql patchmanger table to say that the patch has been applied
+      * ie. $sql_patch_update_8 = "INSERT INTO si_sql_patchmanager ( sql_id ,sql_patch_ref , sql_patch , sql_release , sql_statement ) VALUES (,8,'$sql_patch_name_8',20060526,)"; 
+
+file::/include/sql_patches.php
+
+  * Once the patch has been written the database_sqlpatches.php file has to be update to check and run this patch
+    * open the file and add your patch to the run code
+    * copy the format used for the other patches ie. run_sql_patch(8,$sql_patch_name_8,$sql_patch_8,$sql_patch_update_8); 
+    * edit the file to add the sql for sql patch code
+    * copy the format used for the other patches
+    * ie. check_sql_patch(8,$sql_patch_name_8); 
+file::/database_sqlpatches.php
+
+    * Now if you go to the Database Upgrade Manager page in Simple Invoices if will give you a list of all the patches that have and have not been applied, if alls well it should say that your newly added patch hasnt been applied. 
+
+    * To run the sql patch to make sure it works click the UPDATE button in the Database Upgrade Manager screen and Simple Invoices will check which patches have been applied and applied the ones that havent been applied. If this works fine you can commit you sql patch to subversion 
+
+----
+
+== Subversion access ==
+If you have an intention of commiting code to Simple Invoices register in the dev mailinglist at http://dev.simpleinvoices.org/ and then email us with your gmail username and we will add you as a project member. In order to get your subversion password go to the page http://code.google.com/hosting/settings
+
+
+=== Check Out ===
+To checkout a copy of Simple Invoices in the command line. Use the following command:
+{{{
+svn checkout https://simpleinvoices.googlecode.com/svn/trunk/ simpleinvoices --username (YOUR GMAIL USERNAME ie, justin if your email is justin@gmail.com)
+}}}
+
+*when asked for your password use your google subversion password NOT your gmail password*
+           
+
+If you wish to check out subversion anonymously (which means you WONT be able to check the project in if you make any changes) but you will get the latest code
+{{{
+svn checkout http://simpleinvoices.googlecode.com/svn/trunk/ simpleinvoices
+}}}
+
+refer:
+  * http://code.google.com/p/simpleinvoices/source/checkout
+
+=== Commiting ===
+
+ NOTE: you can only commit code into Simple Invoices if you have checked out the code using HTTPS and your gmail name
+
+Before you commit some code please check always that there are at least no compile errors. You can do this by calling this command (under Linux):
+{{{
+find ./ -type f -name \*.php -exec php -l -d error_reporting=32767 '{}' \; | grep -v "No syntax errors detected"
+}}}
+
+And please check your httpd error log as well if you have some run-time errors like e.g. uninitialized variables.
+
+=== Monitoring ===
+
+Each time a commit it made to our svn and email automatically gets sent to our tracker at http://tracker.simpleinvoices.org/
+
+Register yourself there if you want to know what code is commited and and issues have been solved etc.
+
+----
+
+== 3rd Party Libraries ==
+
+SimpleInvoices leverages the following third party libraries for the [[Single Domain Version]] (SDV) and [[Multi Domain Version]] (MDV) (unless specifically indicated). Paths for the libraries may be different. SDV will have libraries in /include and /modules/include but MDV has all libraies in /include.
+
+|| *Solution* || *License* || *Integration Notes* ||
+||[http://www.jquery.com/|jquery]  || GPL  ||  ||
+||[http://www.dyve.net/jquery/?autocomplete jquery autocomplete]  || GPL ||  ||
+||[http://stilbuero.de/jquery/tabs/ jquery tabs]  || GPL  ||  ||
+||[http://fmarcia.info/jquery/accordion.html jquery accordian menu]]  || GPL/MIT?  ||  ||
+||[http://kelvinluck.com/assets/jquery/datePicker/ jquery data selector]  || GPL/MIT?  ||  ||
+||[http://orangoo.com/labs/GreyBox/ GreyBox]  || LGPL  ||  ||
+||[http://orangoo.com/labs/AJS/ AJS JavaScript library]  || LGPL  ||  ||
+||[http://dowdybrown.com/dbprod/ Open Rico Live Grid Plus]  || Apache 2.0  ||  ||
+||[http://www.aplus.co.yu/adxmenu/ ADxMenu]  || CC  ||  ||
+||[http://tinymce.moxiecode.com/ TinyMCE]  || LGPL  ||  ||
+||[http://phpreports.sourceforge.net/ PHPReports]  || GPL  || PHPReport mods - Rare PHPReport Error Fixes||
+||[http://pajhome.org.uk/crypt/md5/index.html Javascript MD5]  || BSD  || ||
+||[http://smarty.php.net/ Smarty Template Engine]  || LGPL  || ||
+||[http://tango.freedesktop.org/ Tango icons]  || CC  ||  ||
+||[http://www.famfamfam.com/lab/icons/silk/ FamFamFam silk icons]  || CC  ||  ||
+||[http://phpmailer.codeworxtech.com/ PHPMailer]  || CC  || Phpmailer and SMTP class files can just be replaced  ||
