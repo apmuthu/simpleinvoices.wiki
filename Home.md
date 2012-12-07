@@ -1,3 +1,3 @@
 Welcome to the SimpleInvoices wiki!
 
-Please browse our [Documentation](_pages/)
+Please browse our [Documentation](wiki/_pages/)
