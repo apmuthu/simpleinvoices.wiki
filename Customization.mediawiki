@@ -1,4 +1,4 @@
-We at SI want to make customizing SimpleInvoice a breeze, while keeping your customization survive future updates. There are two ways to do that:
+We want to make customizing SimpleInvoice a breeze, while allowing your customizations to survive future updates. There are two ways to do that:
 
 == Hooks ==
 ''For basic needs like adding a Header/Footer, some CSS and menus.''
@@ -18,7 +18,7 @@ This is totally Update proof!
 * Creating a template in: '''/custom/default_template/'''
 * or creating a module in: '''/custom/modules/''' 
 
-will automatically override their factory version (originally in '''/templates/default/''' and '''/modules/''')
+will automatically override the factory version (originally in '''/templates/default/''' and '''/modules/''')
 
 This is easily update-able by a simple diff between the overridden and the overriding version of the existing custom files; It may be even simpler if the overriding files do "require()" their overridden files.
 
