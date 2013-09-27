@@ -1,6 +1,6 @@
 Welcome to the SimpleInvoices wiki!
 
-[Installation guide](Install)
+[Installation guide](wiki/Install)
 
 
 [All pages](_pages)
