@@ -8,7 +8,7 @@ The available type of product attributes are _list_ (html drop downs), _decimal_
 
 ### Example
 
-In the below screenshot the product  has 3 product attributes assigned to it (Size, Color, and Text)
+In the below screenshot the product 'Product' has 3 product attributes assigned to it (Size, Color, and Text)
 
 Size is a list which contains (S,M,L)
 Color is a list which contains (Red, White)
