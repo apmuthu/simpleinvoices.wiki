@@ -6,4 +6,12 @@ The same product attribute can be assigned to multiple products and each product
 
 The available type of product attributes are _list_ (html drop downs), _decimal_ (SI formats the input on the invoice as money) and, _free_ which is un-formatted free text
 
+### Example
+
+In the below screenshot the product  has 3 product attributes assigned to it (Size, Color, and Text)
+
+Size is a list which contains (S,M,L)
+Color is a list which contains (Red, White)
+Text is a free text field
+
 ![Example invoice with Product Attributes](https://googledrive.com/host/0B3qPjbk9su5uT0pQdVhVYXVUbEk/Dev/si_wiki_product_attributes.png)
