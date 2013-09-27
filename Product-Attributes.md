@@ -4,7 +4,7 @@ For example, if a product was 'T-Shirt' you could create a list product attribut
 
 The same product attribute can be assigned to multiple products and each product can have multiple product attributes
 
-The available type of product attributes are _list_ (html drop downs), _decimal_ (SI formats the input on the invoice as money) and, _free_ which is un-formatted free text
+The available types of product attributes are _list_ (html drop downs), _decimal_ (SI formats the input on the invoice as money) and, _free_ which is un-formatted free text
 
 ### Example
 
