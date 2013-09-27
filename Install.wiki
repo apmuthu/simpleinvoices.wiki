@@ -7,7 +7,7 @@
 ==  Requirements ==
 
 Before you get started there are a few requirements, have a quick read of the below page
-  * [http://code.google.com/p/simpleinvoices/wiki/Requirements System requirements] page
+  * [System requirements](http://code.google.com/p/simpleinvoices/wiki/Requirements} page
 
 ----
 
