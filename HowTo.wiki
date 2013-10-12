@@ -135,19 +135,19 @@ INSERT INTO `si_index` VALUES('999','invoice','1',' ','1');
 '''Note:''' If someone need to start with 21 the first '''id''' should be 20. If you want to start from 1, then there should be no entry for it.
 
 == ... convert numbers to words==
-# Download this script http://download.pear.php.net/package/Numbers_Words-0.16.4.tgz
-# Extract the downloaded file and copy Numbers folder to library/ folder in SI directory
-# Open "includes/class/export.php"
-# At line 2, add this: <tt>include('./library/Numbers/Words.php');</tt>
-# On the same file at about line 216 - you'll find: <tt>$customFieldLabels = getCustomFieldLabels();</tt>
-# After this line, paste this:
+* Download this script http://download.pear.php.net/package/Numbers_Words-0.16.4.tgz
+* Extract the downloaded file and copy Numbers folder to library/ folder in SI directory
+* Open "includes/class/export.php"
+* At line 2, add this: <tt>include('./library/Numbers/Words.php');</tt>
+* On the same file at about line 216 - you'll find: <tt>$customFieldLabels = getCustomFieldLabels();</tt>
+* After this line, paste this:
 ```php
 $nw = new Numbers_Words();
 $invoice['total_in_words'] = $nw->toWords( $invoice['total']);
 $invoice['total_in_words_currency'] = $nw->toCurrency( $invoice['total']);
 ```
-# Save '''includes/class/export.php''' file :p
-# Open '''templates/invoices/default/template.tpl''' (or the '''template.tpl''' of the template you're using) and wherever you want the total value of the invoice in '''words''' to appear, paste this:
+* Save '''includes/class/export.php''' file :p
+* Open '''templates/invoices/default/template.tpl''' (or the '''template.tpl''' of the template you're using) and wherever you want the total value of the invoice in '''words''' to appear, paste this:
 ```php
 {$invoice.total_in_words}
 ```
@@ -155,10 +155,10 @@ and / or for total value of the invoice in currency to appear, paste this:
 ```php
 {$invoice.total_in_words_currency}
 ```
-# Save "templates/invoices/default/template.tpl" file
-# Clear your cache folder ( tmp/cache/ )
-# Open a new invoice in the print view
-# For more information, refer [http://simpleinvoices.org/forum/discussion/1236/numbers-to-words/#Comment_6738 Forum Post].
+* Save "templates/invoices/default/template.tpl" file
+* Clear your cache folder ( tmp/cache/ )
+* Open a new invoice in the print view
+* For more information, refer [http://simpleinvoices.org/forum/discussion/1236/numbers-to-words/#Comment_6738 Forum Post].
 
 == ... make the file size of PDFs smaller==
 * Refer [http://simpleinvoices.org/forum/discussion/comment/8607/#Comment_8607 Forum Post]
