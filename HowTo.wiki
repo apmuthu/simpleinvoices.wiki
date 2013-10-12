@@ -1,5 +1,5 @@
-#Summary: Several small how to's
-#Labels: Phase-Support, Phase-Deploy
+#'''Summary:''' Several small how to's
+#'''Labels:''' Phase-Support, Phase-Deploy
 
 = How to... =
 
