@@ -115,16 +115,15 @@ Say you want the have the invoice number start at 1000 instead of 1.
 * Open phpMyAdmin, go to your Simple Invoices database, then find the '''si_index''' table. 
 * Click browse, the data should look something like:
 {|
-!id	!!node	!!sub_node	!!sub_node2	!!domain_id
+! id	!! node	   !! sub_node !! sub_node2 !! domain_id
 |-
-|1 	||invoice 	||1	||	||1
+| 1 	|| invoice || 1	       ||	    || 1
 |}
 * Edit this row and change it to:
 {|
-!id	!!node	!!sub_node	!!sub_node2	!!domain_id
+! id	!! node	   !! sub_node !! sub_node2 !! domain_id
 |-
-|-
-|999 	||invoice 	||1	||	||1||
+| 999 	|| invoice || 1	       ||	    || 1
 |}
 
 or just execute the below SQL
@@ -136,31 +135,30 @@ INSERT INTO `si_index` VALUES('999','invoice','1',' ','1');
 '''Note:''' If someone need to start with 21 the first '''id''' should be 20. If you want to start from 1, then there should be no entry for it.
 
 == ... convert numbers to words==
-  # download this script http://download.pear.php.net/package/Numbers_Words-0.16.2.tgz
-  # extract the downloaded file and copy Numbers folder to library/ folder in SI directory
-  # open "includes/class/export.php"
-  # at line 2 add this: include('./library/Numbers/Words.php');
-  # on the same file search for line 216 - you'll find: $customFieldLabels = getCustomFieldLabels();
-  # right below this line paste this:
-{{{
+# Download this script http://download.pear.php.net/package/Numbers_Words-0.16.2.tgz
+# Extract the downloaded file and copy Numbers folder to library/ folder in SI directory
+# Open "includes/class/export.php"
+# At line 2, add this: <tt>include('./library/Numbers/Words.php');</tt>
+# On the same file at about line 216 - you'll find: <tt>$customFieldLabels = getCustomFieldLabels();</tt>
+# After this line, paste this:
+```php
 $nw = new Numbers_Words();
 $invoice['total_in_words'] = $nw->toWords( $invoice['total']);
 $invoice['total_in_words_currency'] = $nw->toCurrency( $invoice['total']);
-}}}
-  # save "includes/class/export.php" file :p
-  # open "templates/invoices/default/template.tpl" (or the template.tpl of the template you're using) and wherever you want to appear the "words" paste this:
-{{{
-{$invoice.total_in_words} -for total value of the invoice in words
-}}}
-or/and
-{{{
-{$invoice.total_in_words_currency} - for total value of the invoice in currency
-}}}
-  # save "templates/invoices/default/template.tpl" file
-  # clear your cache folder ( /tmp/cache/ )
-  # open a new invoice in the print view
-
-For more information see here: http://simpleinvoices.org/forum/discussion/1236/numbers-to-words/#Comment_6738
+```
+# Save '''includes/class/export.php''' file :p
+# Open '''templates/invoices/default/template.tpl''' (or the '''template.tpl''' of the template you're using) and wherever you want the total value of the invoice in '''words''' to appear, paste this:
+```php
+{$invoice.total_in_words}
+```
+and / or for total value of the invoice in currency to appear, paste this:
+```php
+{$invoice.total_in_words_currency}
+```
+# Save "templates/invoices/default/template.tpl" file
+# Clear your cache folder ( tmp/cache/ )
+# Open a new invoice in the print view
+# For more information, refer [http://simpleinvoices.org/forum/discussion/1236/numbers-to-words/#Comment_6738 Forum Post].
 
 == ... make the file size of PDFs smaller==
 As posted in the fourm here : http://simpleinvoices.org/forum/discussion/comment/8607/#Comment_8607
