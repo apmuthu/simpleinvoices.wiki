@@ -135,7 +135,7 @@ INSERT INTO `si_index` VALUES('999','invoice','1',' ','1');
 '''Note:''' If someone need to start with 21 the first '''id''' should be 20. If you want to start from 1, then there should be no entry for it.
 
 == ... convert numbers to words==
-# Download this script http://download.pear.php.net/package/Numbers_Words-0.16.2.tgz
+# Download this script http://download.pear.php.net/package/Numbers_Words-0.16.4.tgz
 # Extract the downloaded file and copy Numbers folder to library/ folder in SI directory
 # Open "includes/class/export.php"
 # At line 2, add this: <tt>include('./library/Numbers/Words.php');</tt>
@@ -161,13 +161,12 @@ and / or for total value of the invoice in currency to appear, paste this:
 # For more information, refer [http://simpleinvoices.org/forum/discussion/1236/numbers-to-words/#Comment_6738 Forum Post].
 
 == ... make the file size of PDFs smaller==
-As posted in the fourm here : http://simpleinvoices.org/forum/discussion/comment/8607/#Comment_8607
-
-edit the file library/pdf/config.inc.php and change the following line:
-{{{
+* Refer [http://simpleinvoices.org/forum/discussion/comment/8607/#Comment_8607 Forum Post]
+* Edit the file '''library/pdf/config.inc.php''' and change the following line (at about line 60):
+```php
 define('FONT_EMBEDDING_MODE', 'config');
-}}}
+```
 to
-{{{
+```
 define('FONT_EMBEDDING_MODE', 'none');
-}}}
+```
