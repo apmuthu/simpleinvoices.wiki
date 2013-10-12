@@ -151,7 +151,7 @@ $invoice['total_in_words_currency'] = $nw->toCurrency( $invoice['total']);
 ```php
 {$invoice.total_in_words}
 ```
-and / or for total value of the invoice in currency to appear, paste this:
+and / or for total value of the invoice in '''currency words''' to appear, paste this:
 ```php
 {$invoice.total_in_words_currency}
 ```
