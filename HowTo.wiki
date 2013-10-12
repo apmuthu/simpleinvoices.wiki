@@ -105,26 +105,35 @@ email.ack        = false
 ```
 '''Note:''' Be sure that '''SMTP/POP''' access is enabled in your email settings, and that your using the correct port, the SSL port is recommended not just for security but because some ISPs and/or firewalls may interfere otherwise.
 
-For more information see this [http://simpleinvoices.org/forum/discussion/1307//#Item_26 Forum Post].
+For more information see
+* [[Config#wiki-Email_settings|Config Email Wiki Page]]
+* [http://simpleinvoices.org/forum/discussion/1307//#Item_26 Forum Post]
 
 == ... change the invoice number starting point==
 Say you want the have the invoice number start at 1000 instead of 1.
 
-Open phpMyAdmin, go to your Simple Invoices database, then find the si_index table. Then click browse, the data should look something like
-||id	||node	||sub_node	||sub_node2	||domain_id||
-||1 	||invoice 	||1	||	||1||
-
-edit this row and change it to below
-||id	||node	||sub_node	||sub_node2	||domain_id||
-||999 	||invoice 	||1	||	||1||
+* Open phpMyAdmin, go to your Simple Invoices database, then find the '''si_index''' table. 
+* Click browse, the data should look something like:
+{|
+!id	!!node	!!sub_node	!!sub_node2	!!domain_id
+|-
+|1 	||invoice 	||1	||	||1
+|}
+* Edit this row and change it to:
+{|
+!id	!!node	!!sub_node	!!sub_node2	!!domain_id
+|-
+|-
+|999 	||invoice 	||1	||	||1||
+|}
 
 or just execute the below SQL
-{{{
+```sql
 DELETE FROM `si_index`;
 INSERT INTO `si_index` VALUES('999','invoice','1',' ','1');
-}}}
+```
 
-Notice: notice: if someone need to start with 21 the first ID should be 20.
+'''Note:''' If someone need to start with 21 the first '''id''' should be 20. If you want to start from 1, then there should be no entry for it.
 
 == ... convert numbers to words==
   # download this script http://download.pear.php.net/package/Numbers_Words-0.16.2.tgz
