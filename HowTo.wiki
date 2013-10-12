@@ -47,13 +47,11 @@ To make a new logo available in Simple Invoices just copy the logo file from you
 Now the logo should be available in Simple Invoices.
 
 == ... get reports working on Windows/WAMP5 ==
-To enable reports to work when using Windows and using WAMP5
-
-open the '''php.ini''', find the line 
+To enable reports to work when using Windows and using [http://www.wampserver.com/en/ WAMP5] open the '''php.ini''', find the line 
 ```ini
 ;extension=php_xsl.dll
 ```
-and remove the ; from it to become:
+and remove the ''';''' from it to become:
 ```ini
 extension=php_xsl.dll
 ```
@@ -93,21 +91,21 @@ Example SMTP Settings From Google's Gmail:
 | SSL Port || '''465'''
 |}
 
-Steps
-  * In the simple invoices configuration file (located at “conf/config.ini”) find the options starting with “email.”
-  * Using the information in the example above you would set you config.ini to look like this:
-{{{
-email.host = smtp.gmail.com
+'''Steps'''
+* In the Simple Invoices configuration file (located at '''config/config.ini''') find the options starting with '''email.'''
+* Using the information in the example above you would set you '''config.ini''' to look like this:
+```ini
+email.host       = smtp.gmail.com
 email.smtp_auth	 = true
 email.username	 = mylogin@gmail.com
-email.password = mypassword
+email.password   = mypassword
 email.smtpport	 = 465
-email.secure = SSL
-email.ack = false
-}}}
-Note: Be sure that SMTP/POP access is enabled in your email settings, and that your using the correct port, the SSL port is recomended not just for security but because some ISPs and/or firewalls may interfer otherwise.
+email.secure     = SSL
+email.ack        = false
+```
+'''Note:''' Be sure that '''SMTP/POP''' access is enabled in your email settings, and that your using the correct port, the SSL port is recommended not just for security but because some ISPs and/or firewalls may interfere otherwise.
 
-For more information see here: http://simpleinvoices.org/forum/discussion/1307//#Item_26
+For more information see this [http://simpleinvoices.org/forum/discussion/1307//#Item_26 Forum Post].
 
 == ... change the invoice number starting point==
 Say you want the have the invoice number start at 1000 instead of 1.
