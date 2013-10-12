@@ -137,7 +137,7 @@ INSERT INTO `si_index` VALUES('999','invoice','1',' ','1');
 == ... convert numbers to words==
 * Download this script http://download.pear.php.net/package/Numbers_Words-0.16.4.tgz
 * Extract the downloaded file and copy Numbers folder to library/ folder in SI directory
-* Open "includes/class/export.php"
+* Open '''includes/class/export.php'''
 * At line 2, add this: <tt>include('./library/Numbers/Words.php');</tt>
 * On the same file at about line 216 - you'll find: <tt>$customFieldLabels = getCustomFieldLabels();</tt>
 * After this line, paste this:
