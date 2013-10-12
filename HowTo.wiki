@@ -1,7 +1,6 @@
-#summary Several small how to's
-#labels Phase-Support,Phase-Deploy
+#Summary: Several small how to's
+#Labels: Phase-Support, Phase-Deploy
 
-<wiki:toc max_depth="2" />
 = How to... =
 
 == ... enable the login system ==
@@ -18,46 +17,47 @@ to
 ```ini
 authentication.enabled	       = true
 ```
-For more information see [[Config#Authentication|Authentication]].
+For more information see [[Config#wiki-Authentication|Authentication]].
 
 That's it - you can login with:
+{| class="wikitable"
+! Email address !! Password
+|-
+| demo@simpleinvoices.org ||demo
+|}
 
-|| Email address || demo@simpleinvoices.org ||
-|| Password || demo ||
+Since '''Simple Invoices 2009.1''' you can edit a ''username'' and ''password'' within Simple Invoices - go to the '''People''' tab and select '''Users'''.
 
-Since Simple Invoices 2009.1 you can edit a username and password within Simple Invoices - go to the People tab and select Users.
-
-For developers: The password is hashed in the DB with MD5(new_password).
+'''For developers''': The password is hashed in the DB with '''MD5('new_password')'''.
 
 == ... backup the database ==
-For 'Simple invoices database backup' to work the first step is to make the tmp/database_backups directory(which is in the Simple Invoices directory) writeable by the webserver
-  * To do this the in unix cd to the Simple Invoices directory (cd /var/www/html/simpleinvoices) and chown the tmp/database_backups directory to the apache(web server) user (chown apache:apache tmp/database_backups), in windows just browse to the tmp/database_backups folder and make sure its writeable by all users.
-
-...second step?
-
+For '''Simple Invoices database backup''' to work, make the '''tmp/database_backups directory''' (which is in the Simple Invoices directory) writeable by the webserver
+* To do this, in linux assuming '''webroot''' is in '''/var/www/html''' folder and '''apache''' is the webserver user:
+```bash
+cd /var/www/html/simpleinvoices
+mkdir -p tmp/database_backups
+chown apache:apache tmp/database_backups
+chmod 755 tmp/database_backups
+```
 == ... add a new logo ==
 To make a new logo available in Simple Invoices just copy the logo file from your computer into the logo directory in the Simple Invoices folder
-  * in unix the Simple Invoices folder will usually be /var/www/html/simpleinvoices
-  * just copy your new logo file into /var/www/html/simpleinvoices/templates/invoices/logos/
-
-Note - on an ubuntu 6.06.1 server it's /var/www/simpleinvoices/templates/invoices/logos/your_logo.jpg
+* To do this in Linux, assuming the Simple Invoices folder will be '''/var/www/html/simpleinvoices''' just copy (upload) your new logo file into '''/var/www/html/simpleinvoices/templates/invoices/logos/''' folder
+** '''Note:''' on an Ubuntu server it's /var/www/simpleinvoices/templates/invoices/logos/your_logo.jpg
 
 Now the logo should be available in Simple Invoices.
 
 == ... get reports working on Windows/WAMP5 ==
 To enable reports to work when using Windows and using WAMP5
 
-open the php.ini, find the line ;extension=php_xsl.dll and remove the ;
-
-from
-{{{
+open the '''php.ini''', find the line 
+```ini
 ;extension=php_xsl.dll
-}}}
-to
-{{{
+```
+and remove the ; from it to become:
+```ini
 extension=php_xsl.dll
-}}}
-then restart the WAMP5 server to enable this option.
+```
+and then restart the WAMP5 server to enable this option.
 
 == ... send emails ==
 For Simple Invoices to be able to send email you need access to an smtp server. This can be your ISP's smtp server or other. But if you don't have access to an smtp server you can install one on your PC. Below details some of the available option for each operating system
