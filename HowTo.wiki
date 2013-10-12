@@ -60,35 +60,38 @@ extension=php_xsl.dll
 and then restart the WAMP5 server to enable this option.
 
 == ... send emails ==
-For Simple Invoices to be able to send email you need access to an smtp server. This can be your ISP's smtp server or other. But if you don't have access to an smtp server you can install one on your PC. Below details some of the available option for each operating system
+For Simple Invoices to be able to send email you need access to an '''smtp''' server. This can be your ISP's '''smtp''' server or any other one. If you don't have access to an '''smtp''' server you can install one on your PC. Below details some of the available option for each operating system
 
 === Windows===
-  * Mercury/Pegasus mail
-    * http://www.pmail.com/index.htm
-    * http://www.pmail.com/downloads_s3_t.htm (free)
-    * http://www.softstack.com/freesmtp.html (free)
-    * http://www.axigen.com (not-free)
+* [http://www.pmail.com/ Mercury/Pegasus mail] | [http://www.pmail.com/downloads_s3_t.htm Download] (free)
+* [http://www.softstack.com/freesmtp.html Free SMTP] | [http://www.softstack.com/download/freesmtp.zip Download] (free)
+* [http://www.axigen.com Axigen] (not-free)
 
-===Mac===
-If your not on mac osx server or sendmail isn't installed on your system you can use the below listed:
-  * http://postfix.darwinports.com/ (free)
-  * http://cutedgesystems.com/software/postfixenabler/ (not-free)
+===Mac OSX===
+If your not on Mac OSX server or [http://benjaminrojas.net/configuring-postfix-to-send-mail-from-mac-os-x-mountain-lion/ sendmail] isn't installed ([http://www.phase2technology.com/blog/how-to-enable-local-smtp-server-postfix-on-os-x-leopard/ possibly enable it]) on your system you can use the below listed ones:
+* [http://diverge.blogdns.com/blog/how-to-setup-postfix-for-mac-osx-and-wordpress-php-mail/ Setup Postfix on Mac OSX] - OS-X Leopard comes pre-installed with a Postfix version. No need to install it via [http://postfix.darwinports.com darwin ports] or other third-party source.
+* [http://cutedgesystems.com/software/postfixenabler/ Postfix Enabler] for Tiger and Panther (not-free)
 
 ===Linux===
-If your version of linux doesn't already come installed with one of the below listed mail servers, please install one as per your distributions installation procedure
-
-  * Postfix (free) ← This is the easiest option
-  * Sendmail (free)
+If your version of linux doesn't already come installed with one of the following mail servers, please install one as per your distributions installation procedure
+* [http://www.postfix.org/ Postfix] (free) ← This is the easiest option
+* [http://www.sendmail.com/sm/open_source/ Sendmail] (free)
 
 ===Gmail===
 
 You can use Google GMail to send emails in Simple Invoices.
 
 Example SMTP Settings From Google's Gmail:
-  * Outgoing Mail (SMTP) Server - requires TLS or SSL: smtp.gmail.com (use authentication)
-  * Use Authentication: Yes
-  * Port for TLS/STARTTLS: 587
-  * Port for SSL: 465
+{|
+! Parameter || Setting
+|-
+| Outgoing Mail (SMTP) Server<br>Requires TLS or SSL || '''smtp.gmail.com'''
+|-
+| Use Authentication || '''Yes'''
+|-
+|-
+| SSL Port || '''465'''
+|}
 
 Steps
   * In the simple invoices configuration file (located at “conf/config.ini”) find the options starting with “email.”
