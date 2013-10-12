@@ -117,13 +117,13 @@ Say you want the have the invoice number start at 1000 instead of 1.
 {|
 ! id	!! node	   !! sub_node !! sub_node2 !! domain_id
 |-
-| 1 	|| invoice || 1	       ||	    || 1
+| 1 	|| invoice || 1	       ||           || 1 ||
 |}
 * Edit this row and change it to:
 {|
 ! id	!! node	   !! sub_node !! sub_node2 !! domain_id
 |-
-| 999 	|| invoice || 1	       ||	    || 1
+| 999 	|| invoice || 1	       ||	    || 1 ||
 |}
 
 or just execute the below SQL
