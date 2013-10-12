@@ -167,6 +167,6 @@ and / or for total value of the invoice in currency to appear, paste this:
 define('FONT_EMBEDDING_MODE', 'config');
 ```
 to
-```
+```php
 define('FONT_EMBEDDING_MODE', 'none');
 ```
