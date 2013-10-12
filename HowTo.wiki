@@ -6,21 +6,19 @@
 
 == ... enable the login system ==
 
-Simple Invoices has an optional login system to allow you to protect your install of Simple Invoices with a username/password system.
+Simple Invoices has an ''optional'' login system to allow you to protect your install of Simple Invoices with a username/password system.
 
-If you are using a version of Simple Invoices later than 2007 08 then all you have to do is edit config/config.ini and set authentication.enabled to true.
+If you are using a version of Simple Invoices later than 2007.08 then all you have to do is edit '''config/config.ini''' and set '''authentication.enabled''' to '''true'''.
 
 To do this just change the file from
-{{{
+```ini
 authentication.enabled	       = false
-}}}
-
+```
 to
-{{{
+```ini
 authentication.enabled	       = true
-}}}
-
-For more information see [http://code.google.com/p/simpleinvoices/wiki/Config#Authentication the authentication section in the config wiki]
+```
+For more information see [[Config#Authentication|Authentication]].
 
 That's it - you can login with:
 
