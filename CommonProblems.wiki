@@ -2,9 +2,6 @@
 
 = Common Problems =
 
-Table of Contents
-<wiki:toc max_depth="2" />
-
 ----
 
 == No data showing in the grid==
