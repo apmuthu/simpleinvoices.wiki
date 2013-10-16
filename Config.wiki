@@ -15,7 +15,7 @@ database.adapter        			= pdo_mysql
 database.utf8        	              		= true
 database.params.host     			= localhost
 database.params.username 			= root
-database.params.password 			= 
+database.params.password 			= ''
 database.params.dbname   			= simple_invoices
 database.params.port   		        	= 3306
 ```
@@ -33,7 +33,7 @@ database.params.port   		        	= 3306
 |-
 | username  || The username to connect to your database ||
 |-
-| password  || The password for the above user ||
+| password  || The password for the above user || If special characters are used, then single quote the password
 |-
 | dbname  || Simple Invoices database name. || eg., '''simple_invoices''' ||
 |-
