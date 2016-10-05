@@ -3,7 +3,7 @@
 = Git Master =
 
 == 2013.x (git-master) ==
-* [Department Feature] Added
+* [[Department Feature]] Added
 
 = SVN Trunk =
 
