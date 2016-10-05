@@ -1,5 +1,10 @@
 #'''Summary: Simple Invoices release notes
 
+= Git Master =
+
+== 2013.x (git-master) ==
+* [Department Feature] Added
+
 = SVN Trunk =
 
 == 201x.x (svn trunk) ==
