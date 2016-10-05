@@ -1,3 +1,0 @@
-The Department feature was added in [https://github.com/apmuthu/simpleinvoices/commit/e7cb58733672641c48e5a964c6a9e2e1bd944510 October 2016].
-
-* [[Media:Customer_View.png|Customer View]]
